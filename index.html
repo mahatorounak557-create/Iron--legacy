@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON LEGACY</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #ff8c00;
+  font-size: 38px;
+  letter-spacing: 3px;
+}
+
+h2 {
+  color: #ff8c00;
+}
+
+button {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 20px 12px;
+}
+
+.screen.active {
+  display: block;
+}
+
+.game-button {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: 13px auto;
+  padding: 16px;
+  background: #ff8c00;
+  color: #111;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.back {
+  background: #34445e;
+  color: white;
+}
+
+.panel {
+  max-width: 400px;
+  margin: 18px auto;
+  padding: 20px;
+  background: #192238;
+  border: 1px solid #35435e;
+  border-radius: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  background: #101522;
+  color: white;
+  border: 1px solid #52627a;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#avatar {
+  font-size: 75px;
+}
+
+#stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 5px;
+  padding: 12px 4px;
+  background: #131d30;
+  font-size: 13px;
+}
+
+.stat {
+  color: #ffb347;
+  font-weight: bold;
+}
+
+#xpBar {
+  width: 85%;
+  max-width: 400px;
+  height: 12px;
+  background: #34445e;
+  margin: 10px auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#xpFill {
+  height: 100%;
+  width: 0%;
+  background: #ff8c00;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  touch-action: none;
+  background: #202b40;
+}
+
+#message {
+  padding: 12px 5px;
+  min-height: 45px;
+  color: #ffb347;
+  background: #111827;
+  font-weight: bold;
+}
+
+#controls {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 4px;
+  background: #101827;
+}
+
+.control {
+  width: 72px;
+  height: 62px;
+  border: 2px solid #ff8c00;
+  border-radius: 12px;
+  background: #26344b;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+#trainButton {
+  width: 130px;
+  height: 62px;
+  border: none;
+  border-radius: 12px;
+  background: #ff8c00;
+  color: #111;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+footer {
+  color: #78869c;
+  padding: 15px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN MENU -->
+
+<div id="home" class="screen active">
+
+  <h1>IRON LEGACY</h1>
+
+  <p>TRAIN • FIGHT • EVOLVE</p>
+
+  <div class="panel">
+    <h3>BUILD YOUR LEGACY</h3>
+    <p>Become stronger. Master your skills. Become a legend.</p>
+  </div>
+
+  <button class="game-button"
+  onclick="openScreen('character')">
+    CREATE CHARACTER
+  </button>
+
+  <button class="game-button"
+  onclick="openScreen('gym')">
+    TRAINING GYM
+  </button>
+
+  <button class="game-button"
+  onclick="comingSoon('FIGHTING ARENA')">
+    FIGHTING ARENA
+  </button>
+
+  <button class="game-button"
+  onclick="comingSoon('SKILL SHOWCASE')">
+    SKILL SHOWCASE
+  </button>
+
+  <button class="game-button"
+  onclick="comingSoon('ONLINE PLAY')">
+    ONLINE PLAY
+  </button>
+
+  <button class="game-button"
+  onclick="comingSoon('STORY MODE')">
+    STORY MODE
+  </button>
+
+  <footer>IRON LEGACY | VERSION 2</footer>
+
+</div>
+
+
+<!-- CHARACTER CREATION -->
+
+<div id="character" class="screen">
+
+  <h2>CREATE YOUR FIGHTER</h2>
+
+  <div class="panel">
+
+    <div id="avatar">🥋</div>
+
+    <h3 id="previewName">New Fighter</h3>
+
+    <p id="previewStyle">Boxing</p>
+
+  </div>
+
+  <div class="panel">
+
+    <p>Fighter Name</p>
+
+    <input id="fighterName"
+    maxlength="16"
+    placeholder="Enter fighter name"
+    oninput="updateCharacter()">
+
+    <p>Appearance</p>
+
+    <select id="appearance"
+    onchange="updateCharacter()">
+      <option value="🥋">Martial Artist</option>
+      <option value="🥊">Boxer</option>
+      <option value="🏋️">Strength Athlete</option>
+      <option value="🤸">Calisthenics Athlete</option>
+    </select>
+
+    <p>Fighting Style</p>
+
+    <select id="style"
+    onchange="updateCharacter()">
+      <option>Boxing</option>
+      <option>Karate</option>
+      <option>Taekwondo</option>
+      <option>Muay Thai</option>
+      <option>Judo</option>
+      <option>Wrestling</option>
+    </select>
+
+    <p>Training Speciality</p>
+
+    <select id="speciality">
+      <option>Calisthenics</option>
+      <option>Gym Strength</option>
+      <option>Martial Arts</option>
+      <option>All Rounder</option>
+    </select>
+
+    <button class="game-button"
+    onclick="createCharacter()">
+      SAVE FIGHTER
+    </button>
+
+    <p id="created"></p>
+
+  </div>
+
+  <button class="game-button back"
+  onclick="openScreen('home')">
+    BACK TO MENU
+  </button>
+
+</div>
+
+
+<!-- TRAINING GYM -->
+
+<div id="gym" class="screen">
+
+  <header>
+    <h2>IRON LEGACY GYM</h2>
+    <p>YOUR TRAINING WORLD</p>
+  </header>
+
+  <div id="stats">
+
+    <div>LEVEL <span class="stat" id="level">1</span></div>
+
+    <div>XP <span class="stat" id="xp">0</span></div>
+
+    <div>STRENGTH <span class="stat" id="strength">1</span></div>
+
+  </div>
+
+  <p>EXPERIENCE</p>
+
+  <div id="xpBar">
+    <div id="xpFill"></div>
+  </div>
+
+  <canvas id="game"
+  width="900"
+  height="420"></canvas>
+
+  <div id="message">
+    Welcome! Walk towards the equipment.
+  </div>
+
+  <div id="controls">
+
+    <button class="control" id="left">◀</button>
+
+    <button id="trainButton">TRAIN</button>
+
+    <button class="control" id="right">▶</button>
+
+  </div>
+
+  <button class="game-button back"
+  onclick="openScreen('home')">
+    MAIN MENU
+  </button>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SCREEN MANAGEMENT
+
+function openScreen(id) {
+
+  document.querySelectorAll(".screen")
+  .forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id)
+  .classList.add("active");
+
+  if (id === "gym") {
+    updateStats();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function comingSoon(feature) {
+  alert(feature + " is coming soon!");
+}
+
+
+// CHARACTER CREATION
+
+function updateCharacter() {
+
+  let name = document.getElementById("fighterName").value.trim();
+
+  let appearance = document.getElementById("appearance").value;
+
+  let style = document.getElementById("style").value;
+
+  document.getElementById("avatar").textContent = appearance;
+
+  document.getElementById("previewName").textContent =
+    name || "New Fighter";
+
+  document.getElementById("previewStyle").textContent = style;
+}
+
+function createCharacter() {
+
+  let name = document.getElementById("fighterName").value.trim();
+
+  if (!name) {
+    alert("Enter a fighter name first!");
+    return;
+  }
+
+  let fighter = {
+    name: name,
+    appearance: document.getElementById("appearance").value,
+    style: document.getElementById("style").value,
+    speciality: document.getElementById("speciality").value
+  };
+
+  localStorage.setItem("ilFighter", JSON.stringify(fighter));
+
+  document.getElementById("created").textContent =
+    "FIGHTER SAVED: " + fighter.name;
+
+}
+
+function loadCharacter() {
+
+  let saved = localStorage.getItem("ilFighter");
+
+  if (!saved) return;
+
+  try {
+    let fighter = JSON.parse(saved);
+
+    document.getElementById("fighterName").value = fighter.name;
+    document.getElementById("appearance").value = fighter.appearance;
+    document.getElementById("style").value = fighter.style;
+    document.getElementById("speciality").value = fighter.speciality;
+
+    updateCharacter();
+  } catch (error) {
+    console.log("Could not load fighter.");
+  }
+}
+
+
+// GAME DATA
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const WORLD_WIDTH = 1500;
+const GROUND = 350;
+
+let player = {
+  x: 120,
+  speed: 3,
+  moving: false
+};
+
+let camera = 0;
+let frame = 0;
+
+let holdingLeft = false;
+let holdingRight = false;
+
+let xp = Number(localStorage.getItem("ilXP")) || 0;
+let level = Number(localStorage.getItem("ilLevel")) || 1;
+let strength = Number(localStorage.getItem("ilStrength")) || 1;
+
+const equipment = [
+  { x: 340, name: "PULL-UP BAR" },
+  { x: 720, name: "DIP STATION" },
+  { x: 1110, name: "DUMBBELLS" }
+];
+
+
+// DRAW RECTANGLE
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), w, h);
+}
+
+
+// BACKGROUND
+
+function drawBackground() {
+
+  rect(0, 0, WORLD_WIDTH, 420, "#202b40");
+
+  for (let x = 0; x < WORLD_WIDTH; x += 120) {
+    rect(x, 0, 3, GROUND, "#293750");
+  }
+
+  for (let x = 80; x < WORLD_WIDTH; x += 300) {
+    rect(x, 35, 90, 5, "#ffb347");
+  }
+
+  rect(0, GROUND, WORLD_WIDTH, 70, "#303b4b");
+  rect(0, GROUND, WORLD_WIDTH, 6, "#ff8c00");
+
+  for (let x = 0; x < WORLD_WIDTH; x += 80) {
+    rect(x, 380, 2, 40, "#414e61");
+  }
+
+  ctx.fillStyle = "#ff8c00";
+  ctx.font = "bold 25px Arial";
+  ctx.fillText("IRON LEGACY GYM", 560, 110);
+}
+
+
+// EQUIPMENT
+
+function drawPullup(x) {
+
+  rect(x, 190, 12, 160, "#aab7c8");
+  rect(x + 115, 190, 12, 160, "#aab7c8");
+  rect(x, 185, 127, 9, "#ff8c00");
+
+  rect(x - 8, 345, 145, 7, "#59677c");
+
+  ctx.fillStyle = "white";
+  ctx.font = "14px Arial";
+  ctx.fillText("PULL-UP", x + 25, 165);
+}
+
+function drawDips(x) {
+
+  rect(x, 230, 12, 120, "#8da6c2");
+  rect(x + 100, 230, 12, 120, "#8da6c2");
+
+  rect(x - 8, 225, 55, 9, "#55aaff");
+  rect(x + 65, 225, 55, 9, "#55aaff");
+
+  rect(x - 10, 345, 130, 7, "#59677c");
+
+  ctx.fillStyle = "white";
+  ctx.font = "14px Arial";
+  ctx.fillText("DIPS", x + 35, 200);
+}
+
+function drawWeights(x) {
+
+  rect(x + 5, 315, 110, 9, "#9aa9bc");
+
+  for (let i = 0; i < 3; i++) {
+
+    let dx = x + 12 + i * 35;
+
+    rect(dx, 285, 8, 30, "#b9c4d5");
+    rect(dx - 5, 280, 18, 8, "#ff8c00");
+    rect(dx - 5, 312, 18, 8, "#ff8c00");
+  }
+
+  ctx.fillStyle = "white";
+  ctx.font = "14px Arial";
+  ctx.fillText("DUMBBELLS", x + 8, 260);
+}
+
+
+// PIXEL PLAYER
+
+function drawPlayer() {
+
+  let x = player.x;
+  let y = GROUND;
+
+  let step = player.moving
+    ? Math.sin(frame * 0.25) * 4
+    : 0;
+
+  rect(x - 15, y - 2, 34, 4, "#111827");
+
+  rect(x - 9, y - 45 + step, 9, 32, "#263d69");
+  rect(x + 2, y - 45 - step, 9, 32, "#263d69");
+
+  rect(x - 12, y - 15 + step, 13, 7, "#e6e6e6");
+  rect(x + 1, y - 15 - step, 14, 7, "#e6e6e6");
+
+  rect(x - 13, y - 85, 29, 40, "#ff8c00");
+
+  rect(x - 20, y - 78, 8, 29, "#d99a73");
+  rect(x + 16, y - 78, 8, 29, "#d99a73");
+
+  rect(x - 10, y - 110, 22, 23, "#d99a73");
+  rect(x - 12, y - 114, 25, 8, "#29201d");
+
+  rect(x + 4, y - 101, 3, 3, "#111111");
+}
+
+
+// FIND EQUIPMENT
+
+function getNearbyEquipment() {
+
+  let nearest = null;
+  let nearestDistance = 9999;
+
+  equipment.forEach(item => {
+
+    let distance = Math.abs(player.x - item.x - 50);
+
+    if (distance < 85 && distance < nearestDistance) {
+      nearest = item;
+      nearestDistance = distance;
+    }
+
+  });
+
+  return nearest;
+}
+
+
+// DRAW GAME
+
+function draw() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  camera = Math.max(
+    0,
+    Math.min(WORLD_WIDTH - 900, player.x - 350)
+  );
+
+  ctx.save();
+  ctx.translate(-camera, 0);
+
+  drawBackground();
+
+  drawPullup(340);
+  drawDips(720);
+  drawWeights(1110);
+
+  drawPlayer();
+
+  ctx.restore();
+
+  let nearby = getNearbyEquipment();
+
+  if (nearby) {
+    ctx.fillStyle = "#ffb347";
+    ctx.font = "bold 16px Arial";
+    ctx.fillText("NEAR: " + nearby.name, 15, 30);
+  }
+
+  frame++;
+}
+
+
+// MOVEMENT
+
+function movePlayer() {
+
+  player.moving = false;
+
+  if (holdingLeft) {
+    player.x -= player.speed;
+    player.moving = true;
+  }
+
+  if (holdingRight) {
+    player.x += player.speed;
+    player.moving = true;
+  }
+
+  player.x = Math.max(
+    30,
+    Math.min(WORLD_WIDTH - 30, player.x)
+  );
+}
+
+
+// TRAINING
+
+function train() {
+
+  let item = getNearbyEquipment();
+
+  if (!item) {
+    document.getElementById("message").textContent =
+      "Move closer to equipment first!";
+    return;
+  }
+
+  xp += 10;
+  strength += 1;
+
+  let nextXP = level * 100;
+
+  if (xp >= nextXP) {
+    xp -= nextXP;
+    level++;
+
+    document.getElementById("message").textContent =
+      "LEVEL UP! YOU REACHED LEVEL " + level;
+  } else {
+    document.getElementById("message").textContent =
+      item.name + " COMPLETE! +10 XP";
+  }
+
+  saveProgress();
+  updateStats();
+}
+
+
+// SAVE PROGRESS
+
+function saveProgress() {
+
+  localStorage.setItem("ilXP", xp);
+  localStorage.setItem("ilLevel", level);
+  localStorage.setItem("ilStrength", strength);
+}
+
+
+// UPDATE STATS
+
+function updateStats() {
+
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("level").textContent = level;
+  document.getElementById("strength").textContent = strength;
+
+  let progress = (xp / (level * 100)) * 100;
+
+  document.getElementById("xpFill").style.width =
+    progress + "%";
+}
+
+
+// MOVEMENT BUTTONS
+
+function setupMovement(button, direction) {
+
+  button.addEventListener("pointerdown", function(e) {
+
+    e.preventDefault();
+
+    if (direction === "left") {
+      holdingLeft = true;
+    } else {
+      holdingRight = true;
+    }
+
+    button.setPointerCapture(e.pointerId);
+
+  });
+
+  function stop() {
+    holdingLeft = false;
+    holdingRight = false;
+  }
+
+  button.addEventListener("pointerup", stop);
+  button.addEventListener("pointercancel", stop);
+  button.addEventListener("lostpointercapture", stop);
+}
+
+setupMovement(document.getElementById("left"), "left");
+setupMovement(document.getElementById("right"), "right");
+
+document.getElementById("trainButton")
+.addEventListener("click", train);
+
+
+// KEYBOARD CONTROLS
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "ArrowLeft" || e.key === "a") {
+    holdingLeft = true;
+  }
+
+  if (e.key === "ArrowRight" || e.key === "d") {
+    holdingRight = true;
+  }
+
+  if (e.key === " " && !e.repeat) {
+    train();
+  }
+
+});
+
+document.addEventListener("keyup", function(e) {
+
+  if (e.key === "ArrowLeft" || e.key === "a") {
+    holdingLeft = false;
+  }
+
+  if (e.key === "ArrowRight" || e.key === "d") {
+    holdingRight = false;
+  }
+
+});
+
+
+// GAME LOOP
+
+function gameLoop() {
+
+  movePlayer();
+
+  // Draw only when the gym screen is open
+  if (document.getElementById("gym").classList.contains("active")) {
+    draw();
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+
+// START
+
+loadCharacter();
+updateStats();
+gameLoop();
+
+</script>
+
+</body>
+</html>
+
+
+
+  
